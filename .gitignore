@@ -1,0 +1,37 @@
+# 调试 JSON 落盘
+industrial-agent-debug/
+
+# 本地密钥与配置（勿提交）
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg
+
+# C++ 构建产物
+industrial-agent-cpp/build/
+industrial-agent-cpp/build2/
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

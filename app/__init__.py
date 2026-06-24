@@ -1,0 +1,1 @@
+"""Industrial Agent application package."""

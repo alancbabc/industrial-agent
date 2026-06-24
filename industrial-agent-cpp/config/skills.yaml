@@ -1,0 +1,11 @@
+version: "1.0"
+skills:
+  - name: math_expression
+    enabled: true
+    description: 安全算术求值（AST）
+  - name: fetch_production_backend_data
+    enabled: true
+    description: production_analysis 数据获取（mock 或 HTTP，见 BACKEND_MODE）
+  - name: production_operators
+    enabled: true
+    description: 生产指标确定性计算（runtime / output_rate 等）
