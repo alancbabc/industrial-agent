@@ -10,3 +10,9 @@ skills:
   - name: production_operators
     enabled: true
     description: 生产指标确定性计算（runtime / output_rate 等）
+  - name: fetch_defect_backend_data
+    enabled: true
+    description: defect_detection 检测 log 获取（mock / http / db stub）
+  - name: defect_operators
+    enabled: true
+    description: 瓶盖缺陷指标确定性计算（NG 率 / 缺陷类型分布等）

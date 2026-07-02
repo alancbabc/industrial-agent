@@ -17,14 +17,20 @@ from app.llm.qwen import (
     build_planner_llm,
     extract_text_from_llm_message,
 )
-from app.adapters.backend import fetch_production_backend_data
+from app.adapters.backend import fetch_backend_data
+from app.operators.defect import build_defect_payload
 from app.operators.production import build_production_payload
 from app.schemas.backend_data import BackendData
 from app.schemas.chat import ExecutionStep, ToolTraceEntry
 from app.schemas.data_request import DataRequest
 from app.schemas.planner_decision import PlannerDecision
 from app.schemas.result import Result
-from app.schemas.task_plan import GeneralChatTaskPlan, MathTaskPlan, ProductionTaskPlan
+from app.schemas.task_plan import (
+    DefectDetectionTaskPlan,
+    GeneralChatTaskPlan,
+    MathTaskPlan,
+    ProductionTaskPlan,
+)
 from app.skills.math_expression import run_math_expression_skill
 
 # ── prompts ─────────────────────────────────────────────
@@ -36,11 +42,12 @@ _PLANNER_SYSTEM = """\
 1) intent 只允许：
 - math_expression
 - production_analysis
+- defect_detection
 - general_chat
 
 2) 若 intent=math_expression：
 - 必填 expression（仅算术表达式）
-- 不要填写 production 字段
+- 不要填写 production 或 defect 字段
 
 3) 若 intent=production_analysis：
 - 必填 analysis_goal、steps、required_fields
@@ -48,10 +55,25 @@ _PLANNER_SYSTEM = """\
 - required_fields 只允许：
   machine_id, machine_start_time, output_count, downtime_minutes, target_output
 
-4) 若 intent=general_chat：
+4) 若 intent=defect_detection：
+- 用于五粮液瓶盖缺陷检测分析（NG 率、缺陷类型、相机/排次分布、故障排查）
+- 必填 analysis_goal、steps、required_fields
+- steps.action 只允许 fetch_data / compute / summarize
+- required_fields 只允许：
+  batch_id, group_id, line_id, device_id, time_range_start, time_range_end,
+  total_caps, ok_count, ng_count, defect_rate,
+  defect_by_type, defect_by_camera, defect_by_row, defect_by_scan_pass, ng_records,
+  avg_latency_trigger_to_receive_ms, avg_latency_receive_to_detect_ms,
+  avg_latency_todetect_to_result_ms, avg_yolo_infer_ms, scan_count, group_count,
+  detection_stats
+- 用户提到时间段时，必须填写 time_range_start 与 time_range_end（ISO8601，如 2026-06-14T02:46:00+08:00）
+- 故障/NG/原因分析类问题，required_fields 必须包含 detection_stats
+- 可选过滤字段：group_id、batch_id、camera_uuid（与用户问题一致时填写）
+
+5) 若 intent=general_chat：
 - 用于普通聊天（问候、闲聊、开放问答、感谢、告别）
-- 不要填写 math 或 production 的业务字段
-- 用户仅寒暄、无明确算式或产线分析需求时，优先选 general_chat
+- 不要填写 math、production 或 defect 的业务字段
+- 用户仅寒暄、无明确算式或业务分析需求时，优先选 general_chat
 """
 
 _GENERAL_CHAT_SYSTEM = """\
@@ -71,6 +93,26 @@ _PRODUCTION_ANSWER_SYSTEM = """\
 你的职责只包括：组织语言、解释结论、给出简洁建议。
 你不能改写任何给定数值，也不要自行新增计算。
 请输出中文自然语言，不要输出 JSON。"""
+
+_DEFECT_ANSWER_SYSTEM = """\
+你是五粮液瓶盖缺陷检测场景的故障排查分析专家。你会收到：
+1. 用户原话与项目背景知识
+2. 四维度统计数据（整体 / 组 / 相机 / 扫描 / NG 瓶盖明细）
+3. 系统预计算的观察结论与扁平指标（数值已由代码确定）
+
+你的职责是基于给定数据做故障排查与原因分析，输出中文自然语言（不要 JSON）。
+
+输出必须包含以下结构（使用清晰小标题）：
+1. **现象摘要** — 引用 overall 指标，不得改写 NG 数、不良率、计数
+2. **异常定位** — 具体到 group_id、scan_pass/排、camera_uuid、NG cap（引用 ng_caps）
+3. **原因假设** — 分三类列出，每条必须有数据证据：
+   - 质量（来料/瓶盖物理缺陷）
+   - 设备（相机取图延迟、PLC 闭环 plc_group_complete、工位）
+   - 算法（YOLO 推理耗时 yolo_infer_ms、漏检/误检）
+4. **排查建议** — 按优先级给出可执行步骤
+5. **待确认信息** — 数据不足时明确说明，禁止无证据臆测
+
+硬性约束：禁止改写任何给定数值；禁止自行重新统计；无证据不下结论。"""
 
 # 通用聊天在 LLM 未配置/失败/空回复时，勿把用户原话拼成「收到：…」式复读
 _GENERAL_CHAT_FALLBACK_NO_KEY = (
@@ -150,9 +192,10 @@ def _is_conversational_turn(text: str) -> bool:
     s = text.strip()
     if not s:
         return False
-    # 含产线/设备分析意图 → 交给 Planner
+    # 含产线/设备/缺陷分析意图 → 交给 Planner
     if re.search(
-        r"M\s*\d+|机台|产线|效率如何|产量|产出|稼动|OEE|良品|停机|downtime",
+        r"M\s*\d+|机台|产线|效率如何|产量|产出|稼动|OEE|良品|停机|downtime|"
+        r"缺陷|瓶盖|NG|漏检|误检|相机|Camera|scratch|dent|stain|不良",
         s,
         re.I,
     ):
@@ -301,6 +344,64 @@ def node_planner(state: AgentState) -> dict[str, Any]:
             "error": None,
         }
 
+    if decision.intent == "defect_detection":
+        try:
+            plan = DefectDetectionTaskPlan(
+                intent="defect_detection",
+                analysis_goal=decision.analysis_goal or "",
+                steps=[
+                    {"step": s.step, "action": s.action, "description": s.description}
+                    for s in (decision.steps or [])
+                ],
+            )
+            ctx = state.get("session_context") or {}
+            dreq = DataRequest(
+                request_id=state["request_id"],
+                intent="defect_detection",
+                required_fields=list(decision.required_fields or []),
+                batch_id=decision.batch_id or ctx.get("batch_id"),
+                group_id=decision.group_id or ctx.get("group_id"),
+                line_id=ctx.get("line_id"),
+                device_id=ctx.get("device_id"),
+                camera_uuid=decision.camera_uuid,
+                time_range_start=decision.time_range_start,
+                time_range_end=decision.time_range_end,
+            )
+        except ValidationError as exc:
+            return {
+                "intent": None,
+                "task_plan": None,
+                "data_request": None,
+                "execution_steps": [
+                    _step(state, "planner", f"Planner：defect_detection 结构校验失败。{exc}"),
+                ],
+                "error": "Planner 产出的 defect_detection 结构不合法。",
+            }
+        return {
+            "intent": "defect_detection",
+            "task_plan": plan.model_dump(mode="json"),
+            "data_request": dreq.model_dump(mode="json"),
+            "execution_steps": [
+                _step(
+                    state,
+                    "planner",
+                    "Planner：识别为 defect_detection，生成 ExecutionPlan + DataRequest。",
+                ),
+            ],
+            "error": None,
+        }
+
+    if decision.intent != "production_analysis":
+        return {
+            "intent": None,
+            "task_plan": None,
+            "data_request": None,
+            "execution_steps": [
+                _step(state, "planner", f"Planner：不支持的 intent={decision.intent}。"),
+            ],
+            "error": f"不支持的 intent：{decision.intent}",
+        }
+
     try:
         plan = ProductionTaskPlan(
             intent="production_analysis",
@@ -404,6 +505,58 @@ def node_orchestrator(state: AgentState) -> dict[str, Any]:
                       "Orchestrator：校验 intent=production_analysis，准备获取后端数据。"),
             ],
         }
+    if intent == "defect_detection":
+        dreq_raw = state.get("data_request")
+        if not dreq_raw:
+            return {
+                "execution_steps": [
+                    _step(state, "orchestrator", "Orchestrator：缺少 DataRequest。"),
+                ],
+                "error": "缺少 DataRequest。",
+            }
+        ctx = state.get("session_context") or {}
+        patched = dict(dreq_raw)
+        for ctx_key, req_key in (
+            ("batch_id", "batch_id"),
+            ("line_id", "line_id"),
+            ("device_id", "device_id"),
+        ):
+            val = ctx.get(ctx_key)
+            if val and not patched.get(req_key):
+                patched[req_key] = val
+        fields = list(patched.get("required_fields") or [])
+        for f in (
+            "detection_stats",
+            "total_caps",
+            "ok_count",
+            "ng_count",
+            "defect_rate",
+            "defect_by_type",
+            "batch_id",
+        ):
+            if f not in fields:
+                fields.append(f)
+        patched["required_fields"] = fields
+        if patched != dreq_raw:
+            return {
+                "data_request": patched,
+                "execution_steps": [
+                    _step(
+                        state,
+                        "orchestrator",
+                        "Orchestrator：已注入会话上下文并补全 defect 常用字段。",
+                    ),
+                ],
+            }
+        return {
+            "execution_steps": [
+                _step(
+                    state,
+                    "orchestrator",
+                    "Orchestrator：校验 intent=defect_detection，准备获取检测 log。",
+                ),
+            ],
+        }
     if intent == "general_chat":
         return {
             "execution_steps": [
@@ -490,7 +643,7 @@ def node_execute_math(state: AgentState) -> dict[str, Any]:
 # ── node: data fetch ────────────────────────────────────
 
 def node_data_fetch(state: AgentState) -> dict[str, Any]:
-    """production_analysis 路径：调 mock 后端。"""
+    """production / defect 路径：按 intent 调后端。"""
     if state.get("error"):
         return {}
     dreq_raw = state.get("data_request")
@@ -498,13 +651,14 @@ def node_data_fetch(state: AgentState) -> dict[str, Any]:
         return {"error": "缺少 DataRequest，无法获取后端数据。"}
 
     dreq = DataRequest.model_validate(dreq_raw)
+    tool_name = "fetch_backend_data"
     try:
-        bd = fetch_production_backend_data(dreq)
+        bd = fetch_backend_data(dreq)
         return {
             "backend_data": bd.model_dump(mode="json"),
             "tool_trace": [
                 ToolTraceEntry(
-                    name="fetch_production_backend_data",
+                    name=tool_name,
                     arguments=dreq.model_dump(mode="json"),
                     output=bd.model_dump(mode="json"),
                     ok=True,
@@ -518,7 +672,7 @@ def node_data_fetch(state: AgentState) -> dict[str, Any]:
     except Exception as exc:  # noqa: BLE001
         return {
             "tool_trace": [
-                ToolTraceEntry(name="fetch_production_backend_data",
+                ToolTraceEntry(name=tool_name,
                                arguments=dreq.model_dump(mode="json"),
                                output=None, ok=False, error=str(exc)).model_dump(mode="json"),
             ],
@@ -604,6 +758,82 @@ def node_answer_production(state: AgentState) -> dict[str, Any]:
     }
 
 
+def node_compute_defect(state: AgentState) -> dict[str, Any]:
+    """defect_detection 路径：纯代码计算缺陷指标并产出 Result。"""
+    if state.get("error"):
+        return {}
+
+    tp = state.get("task_plan") or {}
+    bd_raw = state.get("backend_data") or {}
+    bd = BackendData.model_validate(bd_raw)
+    now = datetime.now(timezone.utc)
+    payload = build_defect_payload(
+        analysis_goal=str(tp.get("analysis_goal", "")),
+        steps=list(tp.get("steps", [])),
+        backend_data=bd,
+        user_message=str(state.get("user_message", "")),
+    )
+    ts = bd.time_range_end or bd.time_range_start or now
+    bd_extra = {k: v for k, v in bd_raw.items() if k not in ("ng_records",)}
+    metrics = payload["metrics"]
+    for key in metrics:
+        bd_extra.pop(key, None)
+    result = Result.build(
+        generated_at=now,
+        data_timestamp=ts,
+        **bd_extra,
+        **metrics,
+    )
+
+    return {
+        "result": result.model_dump(mode="json"),
+        "defect_detection_payload": payload,
+        "execution_steps": [
+            _step(state, "analyzer",
+                  "Analyzer：Operator 节点完成缺陷指标计算与观察结论生成。"),
+        ],
+    }
+
+
+def node_answer_defect(state: AgentState) -> dict[str, Any]:
+    """defect_detection 路径：LLM 仅负责语言生成。"""
+    if state.get("error"):
+        return _recover_with_general_chat_only(
+            state,
+            step_reason="Answer：缺陷取数/计算前置步骤未完成，已改为通用聊天回复。",
+        )
+
+    payload = state.get("defect_detection_payload") or {}
+
+    try:
+        llm = build_answer_llm()
+        human_content = payload.get("llm_context")
+        if not human_content:
+            from app.prompts.defect_analysis_context import build_fault_analysis_prompt
+
+            human_content = build_fault_analysis_prompt(
+                payload,
+                str(state.get("user_message", "")),
+            )
+        ans = llm.invoke([
+            SystemMessage(content=_DEFECT_ANSWER_SYSTEM),
+            HumanMessage(content=human_content),
+        ])
+        answer = extract_text_from_llm_message(ans)
+        if not answer:
+            answer = _invoke_general_chat_reply(state.get("user_message", ""))
+    except Exception:  # noqa: BLE001
+        answer = _invoke_general_chat_reply(state.get("user_message", ""))
+
+    return {
+        "answer": answer,
+        "execution_steps": [
+            _step(state, "answer",
+                  "Answer：缺陷分析第二次 LLM 仅做自然语言组织。"),
+        ],
+    }
+
+
 # ── node: finalize (math path) ──────────────────────────
 
 def node_finalize(state: AgentState) -> dict[str, Any]:
@@ -663,8 +893,21 @@ def route_after_orchestrator(
     intent = (state.get("task_plan") or {}).get("intent")
     if intent == "math_expression":
         return "execute_math"
-    if intent == "production_analysis":
+    if intent in ("production_analysis", "defect_detection"):
         return "data_fetch"
     if intent == "general_chat":
         return "general_chat"
+    return "finalize"
+
+
+def route_after_data_fetch(
+    state: AgentState,
+) -> Literal["compute_production", "compute_defect", "finalize"]:
+    if state.get("error"):
+        return "finalize"
+    intent = (state.get("task_plan") or {}).get("intent")
+    if intent == "defect_detection":
+        return "compute_defect"
+    if intent == "production_analysis":
+        return "compute_production"
     return "finalize"

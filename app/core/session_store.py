@@ -15,7 +15,7 @@ def _normalize(d: dict[str, str | None] | None) -> dict[str, str]:
     if not d:
         return {}
     out: dict[str, str] = {}
-    for k in ("batch_id", "line_id", "machine_id"):
+    for k in ("batch_id", "line_id", "machine_id", "device_id"):
         v = d.get(k)
         if v is not None and str(v).strip():
             out[k] = str(v).strip()
@@ -45,13 +45,15 @@ def persist_context(session_id: str, snapshot: dict[str, str]) -> None:
 
 
 def extract_updates_from_final_state(final: dict[str, Any]) -> dict[str, str]:
-    """从图终态提取可跨轮复用的实体（当前以 backend_data.machine_id 为主）。"""
+    """从图终态提取可跨轮复用的实体。"""
     out: dict[str, str] = {}
     bd = final.get("backend_data")
-    if isinstance(bd, dict):
-        mid = bd.get("machine_id")
-        if mid is not None and str(mid).strip():
-            out["machine_id"] = str(mid).strip()
+    if not isinstance(bd, dict):
+        return out
+    for key in ("machine_id", "batch_id", "line_id", "device_id"):
+        val = bd.get(key)
+        if val is not None and str(val).strip():
+            out[key] = str(val).strip()
     return out
 
 

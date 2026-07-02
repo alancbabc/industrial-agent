@@ -1,0 +1,26 @@
+---
+description: 五粮液瓶盖缺陷检测 Agent 项目背景与交付目标
+alwaysApply: true
+---
+
+# 项目背景（industrial-agent）
+
+完整说明见 [`docs/BACKGROUND.md`](docs/BACKGROUND.md)。以下为 AI 协作时的要点摘要。
+
+## 业务
+
+- 场景：五粮液产线**酒瓶盖子**缺陷检测；部署在**单台检测设备**的软件中。
+- 设备：4 台相机俯视；1 批 = 3 排 × 4 瓶盖 = 12 个；分 **3 次**扫描（每次 4 相机拍一排）。
+- 设备侧：相机原图 → 内置 **YOLO** 逐瓶盖检测 → 缺陷位置/类型/置信度 → log **写入数据库**。
+
+## 本项目职责
+
+- **不是**训练或运行 YOLO，**不是**相机/PLC 控制。
+- **是**：查库（或 mock）→ **纯代码统计**（NG 率、缺陷分布等）→ LLM **仅解读**统计结果 → 固定 `ChatResponse` JSON + 自然语言。
+- 技能路径：`defect_detection`；算子 [`app/operators/defect.py`](app/operators/defect.py)；mock [`app/services/mock_defect_backend.py`](app/services/mock_defect_backend.py)。
+
+## 交付目标
+
+- 为单台检测设备上的软件提供可调用能力。
+- 最终封装为 **DLL** 等，供 **C++** 集成；参考 [`industrial-agent-cpp/`](industrial-agent-cpp/)。
+- 数值计算必须在代码节点完成，LLM 不得改写统计数值。

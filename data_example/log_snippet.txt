@@ -1,0 +1,225 @@
+2026-06-14 02:45:50.621 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 1
+2026-06-14 02:45:50.622 INFO  [12452] [WuLiangYeProcess::onBridgeDataChanged@710] [WuLiangYe] PLC信号桥收到 1, 触发所有相机
+2026-06-14 02:45:50.627 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 0) to value(11)
+2026-06-14 02:45:50.730 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 0
+2026-06-14 02:45:50.773 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352810, 物料 3334, 触发->收图 151ms
+2026-06-14 02:45:50.774 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352862, 物料 3334, 触发->收图 152ms
+2026-06-14 02:45:50.774 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352848, 物料 3334, 触发->收图 152ms
+2026-06-14 02:45:50.774 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352821, 物料 3334, 触发->收图 152ms
+2026-06-14 02:45:50.774 DEBUG [9400] [YOLODetector::doWork@204] 预检查完毕，预计可输入深度学习的图像数量 = 4
+2026-06-14 02:45:50.774 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352810, 物料 3334, 收图->toDetect 1ms
+2026-06-14 02:45:50.774 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352821, 物料 3334, 收图->toDetect 0ms
+2026-06-14 02:45:50.774 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352848, 物料 3334, 收图->toDetect 0ms
+2026-06-14 02:45:50.775 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352862, 物料 3334, 收图->toDetect 1ms
+2026-06-14 02:45:50.775 DEBUG [9400] [YOLODetector::doWork@231] 深度学习接口开始推理，inImageSize = 4
+2026-06-14 02:45:51.516 INFO  [9400] [YOLODetector::doWork@278] 深度学习接口推理结束, outDefectListSize = 4, 耗时ms = 741
+2026-06-14 02:45:51.516 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352810 触发ID 3334 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:51.521 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352821 触发ID 3334 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:51.521 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352810
+2026-06-14 02:45:51.521 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352810, 物料 3334, toDetect->getResult 747ms
+2026-06-14 02:45:51.526 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352821
+2026-06-14 02:45:51.526 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352848 触发ID 3334 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:51.526 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352821, 物料 3334, toDetect->getResult 752ms
+2026-06-14 02:45:51.531 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352862 触发ID 3334 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:51.534 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352848
+2026-06-14 02:45:51.535 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352848, 物料 3334, toDetect->getResult 761ms
+2026-06-14 02:45:51.542 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352862
+2026-06-14 02:45:51.542 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352862, 物料 3334, toDetect->getResult 767ms
+2026-06-14 02:45:51.548 INFO  [12452] [WuLiangYeProcess::doWork@370] 业务主干推出一个批次的结果 开始
+2026-06-14 02:45:51.549 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352821
+2026-06-14 02:45:51.549 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352810
+2026-06-14 02:45:51.549 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352862
+2026-06-14 02:45:51.549 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352848
+2026-06-14 02:45:51.950 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 2
+2026-06-14 02:45:51.951 INFO  [12452] [WuLiangYeProcess::onBridgeDataChanged@710] [WuLiangYe] PLC信号桥收到 2, 触发所有相机
+2026-06-14 02:45:51.956 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 0) to value(12)
+2026-06-14 02:45:52.062 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 0
+2026-06-14 02:45:52.101 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352821, 物料 3335, 触发->收图 150ms
+2026-06-14 02:45:52.102 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352810, 物料 3335, 触发->收图 151ms
+2026-06-14 02:45:52.102 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352862, 物料 3335, 触发->收图 151ms
+2026-06-14 02:45:52.104 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352848, 物料 3335, 触发->收图 153ms
+2026-06-14 02:45:52.104 DEBUG [9400] [YOLODetector::doWork@204] 预检查完毕，预计可输入深度学习的图像数量 = 4
+2026-06-14 02:45:52.104 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352810, 物料 3335, 收图->toDetect 2ms
+2026-06-14 02:45:52.104 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352821, 物料 3335, 收图->toDetect 3ms
+2026-06-14 02:45:52.104 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352848, 物料 3335, 收图->toDetect 0ms
+2026-06-14 02:45:52.104 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352862, 物料 3335, 收图->toDetect 2ms
+2026-06-14 02:45:52.104 DEBUG [9400] [YOLODetector::doWork@231] 深度学习接口开始推理，inImageSize = 4
+2026-06-14 02:45:52.535 INFO  [9400] [YOLODetector::doWork@278] 深度学习接口推理结束, outDefectListSize = 4, 耗时ms = 431
+2026-06-14 02:45:52.535 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352810 触发ID 3335 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:52.539 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352821 触发ID 3335 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:52.539 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352810
+2026-06-14 02:45:52.539 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352810, 物料 3335, toDetect->getResult 435ms
+2026-06-14 02:45:52.544 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352848 触发ID 3335 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:52.544 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352821
+2026-06-14 02:45:52.545 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352821, 物料 3335, toDetect->getResult 441ms
+2026-06-14 02:45:52.553 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352862 触发ID 3335 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:52.553 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352848
+2026-06-14 02:45:52.553 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352848, 物料 3335, toDetect->getResult 449ms
+2026-06-14 02:45:52.562 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352862
+2026-06-14 02:45:52.562 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352862, 物料 3335, toDetect->getResult 458ms
+2026-06-14 02:45:52.573 INFO  [12452] [WuLiangYeProcess::doWork@370] 业务主干推出一个批次的结果 开始
+2026-06-14 02:45:52.573 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352821
+2026-06-14 02:45:52.573 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352810
+2026-06-14 02:45:52.573 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352862
+2026-06-14 02:45:52.574 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352848
+2026-06-14 02:45:53.270 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 3
+2026-06-14 02:45:53.270 INFO  [12452] [WuLiangYeProcess::onBridgeDataChanged@710] [WuLiangYe] PLC信号桥收到 3, 触发所有相机
+2026-06-14 02:45:53.276 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 0) to value(13)
+2026-06-14 02:45:53.379 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 13
+2026-06-14 02:45:53.421 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352821, 物料 3336, 触发->收图 150ms
+2026-06-14 02:45:53.422 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352810, 物料 3336, 触发->收图 151ms
+2026-06-14 02:45:53.422 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352862, 物料 3336, 触发->收图 151ms
+2026-06-14 02:45:53.424 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352848, 物料 3336, 触发->收图 153ms
+2026-06-14 02:45:53.424 DEBUG [9400] [YOLODetector::doWork@204] 预检查完毕，预计可输入深度学习的图像数量 = 4
+2026-06-14 02:45:53.424 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352810, 物料 3336, 收图->toDetect 2ms
+2026-06-14 02:45:53.424 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352821, 物料 3336, 收图->toDetect 3ms
+2026-06-14 02:45:53.424 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352848, 物料 3336, 收图->toDetect 0ms
+2026-06-14 02:45:53.425 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352862, 物料 3336, 收图->toDetect 3ms
+2026-06-14 02:45:53.425 DEBUG [9400] [YOLODetector::doWork@231] 深度学习接口开始推理，inImageSize = 4
+2026-06-14 02:45:53.862 INFO  [9400] [YOLODetector::doWork@278] 深度学习接口推理结束, outDefectListSize = 4, 耗时ms = 437
+2026-06-14 02:45:53.862 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352810 触发ID 3336 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:53.866 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352821 触发ID 3336 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:53.866 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352810
+2026-06-14 02:45:53.866 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352810, 物料 3336, toDetect->getResult 442ms
+2026-06-14 02:45:53.871 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352848 触发ID 3336 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:53.872 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352821
+2026-06-14 02:45:53.872 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352821, 物料 3336, toDetect->getResult 448ms
+2026-06-14 02:45:53.876 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352862 触发ID 3336 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:45:53.881 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352848
+2026-06-14 02:45:53.881 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352848, 物料 3336, toDetect->getResult 457ms
+2026-06-14 02:45:53.889 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352862
+2026-06-14 02:45:53.889 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352862, 物料 3336, toDetect->getResult 464ms
+2026-06-14 02:45:53.898 INFO  [12452] [WuLiangYeProcess::doWork@370] 业务主干推出一个批次的结果 开始
+2026-06-14 02:45:53.901 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352821
+2026-06-14 02:45:53.901 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352810
+2026-06-14 02:45:53.901 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352862
+2026-06-14 02:45:53.901 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352848
+2026-06-14 02:45:53.901 INFO  [12452] [WuLiangYeProcess::doWork@394] 业务主干向PLC发送批次处理结果
+2026-06-14 02:45:53.901 INFO  [4456] [PLCClient::onWriteResult@211] Write detect result start address: 4
+2026-06-14 02:45:53.906 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 4) to value(1)
+2026-06-14 02:45:53.909 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 6) to value(1)
+2026-06-14 02:45:53.914 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 8) to value(1)
+2026-06-14 02:45:53.920 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 10) to value(1)
+2026-06-14 02:45:53.924 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 12) to value(1)
+2026-06-14 02:45:53.928 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 14) to value(1)
+2026-06-14 02:45:53.933 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 16) to value(1)
+2026-06-14 02:45:53.939 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 18) to value(1)
+2026-06-14 02:45:53.945 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 20) to value(1)
+2026-06-14 02:45:53.948 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 22) to value(1)
+2026-06-14 02:45:53.954 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 24) to value(1)
+2026-06-14 02:45:53.958 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 26) to value(1)
+2026-06-14 02:45:53.964 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 2) to value(1)
+2026-06-14 02:45:54.039 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 0
+2026-06-14 02:46:11.578 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 1
+2026-06-14 02:46:11.578 INFO  [12452] [WuLiangYeProcess::onBridgeDataChanged@710] [WuLiangYe] PLC信号桥收到 1, 触发所有相机
+2026-06-14 02:46:11.583 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 0) to value(11)
+2026-06-14 02:46:11.688 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 11
+2026-06-14 02:46:11.726 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352862, 物料 3337, 触发->收图 148ms
+2026-06-14 02:46:11.730 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352821, 物料 3337, 触发->收图 152ms
+2026-06-14 02:46:11.730 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352810, 物料 3337, 触发->收图 152ms
+2026-06-14 02:46:11.730 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352848, 物料 3337, 触发->收图 152ms
+2026-06-14 02:46:11.730 DEBUG [9400] [YOLODetector::doWork@204] 预检查完毕，预计可输入深度学习的图像数量 = 4
+2026-06-14 02:46:11.730 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352810, 物料 3337, 收图->toDetect 0ms
+2026-06-14 02:46:11.730 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352821, 物料 3337, 收图->toDetect 0ms
+2026-06-14 02:46:11.730 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352848, 物料 3337, 收图->toDetect 0ms
+2026-06-14 02:46:11.730 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352862, 物料 3337, 收图->toDetect 4ms
+2026-06-14 02:46:11.730 DEBUG [9400] [YOLODetector::doWork@231] 深度学习接口开始推理，inImageSize = 4
+2026-06-14 02:46:11.798 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 0
+2026-06-14 02:46:12.355 INFO  [9400] [YOLODetector::doWork@278] 深度学习接口推理结束, outDefectListSize = 4, 耗时ms = 625
+2026-06-14 02:46:12.355 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352810 触发ID 3337 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:12.359 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352821 触发ID 3337 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:12.359 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352810
+2026-06-14 02:46:12.359 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352810, 物料 3337, toDetect->getResult 629ms
+2026-06-14 02:46:12.364 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352848 触发ID 3337 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:12.364 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352821
+2026-06-14 02:46:12.364 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352821, 物料 3337, toDetect->getResult 634ms
+2026-06-14 02:46:12.372 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352862 触发ID 3337 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:12.372 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352848
+2026-06-14 02:46:12.373 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352848, 物料 3337, toDetect->getResult 643ms
+2026-06-14 02:46:12.381 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352862
+2026-06-14 02:46:12.381 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352862, 物料 3337, toDetect->getResult 651ms
+2026-06-14 02:46:12.387 INFO  [12452] [WuLiangYeProcess::doWork@370] 业务主干推出一个批次的结果 开始
+2026-06-14 02:46:12.388 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352821
+2026-06-14 02:46:12.388 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352810
+2026-06-14 02:46:12.388 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352862
+2026-06-14 02:46:12.388 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352848
+2026-06-14 02:46:12.900 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 2
+2026-06-14 02:46:12.900 INFO  [12452] [WuLiangYeProcess::onBridgeDataChanged@710] [WuLiangYe] PLC信号桥收到 2, 触发所有相机
+2026-06-14 02:46:12.904 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 0) to value(12)
+2026-06-14 02:46:13.010 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 0
+2026-06-14 02:46:13.050 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352862, 物料 3338, 触发->收图 150ms
+2026-06-14 02:46:13.052 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352810, 物料 3338, 触发->收图 152ms
+2026-06-14 02:46:13.052 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352821, 物料 3338, 触发->收图 152ms
+2026-06-14 02:46:13.053 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352848, 物料 3338, 触发->收图 153ms
+2026-06-14 02:46:13.053 DEBUG [9400] [YOLODetector::doWork@204] 预检查完毕，预计可输入深度学习的图像数量 = 4
+2026-06-14 02:46:13.054 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352810, 物料 3338, 收图->toDetect 2ms
+2026-06-14 02:46:13.054 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352821, 物料 3338, 收图->toDetect 2ms
+2026-06-14 02:46:13.054 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352848, 物料 3338, 收图->toDetect 1ms
+2026-06-14 02:46:13.054 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352862, 物料 3338, 收图->toDetect 4ms
+2026-06-14 02:46:13.054 DEBUG [9400] [YOLODetector::doWork@231] 深度学习接口开始推理，inImageSize = 4
+2026-06-14 02:46:13.486 INFO  [9400] [YOLODetector::doWork@278] 深度学习接口推理结束, outDefectListSize = 4, 耗时ms = 432
+2026-06-14 02:46:13.487 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352810 触发ID 3338 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:13.491 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352810
+2026-06-14 02:46:13.491 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352821 触发ID 3338 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:13.491 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352810, 物料 3338, toDetect->getResult 437ms
+2026-06-14 02:46:13.495 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352848 触发ID 3338 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:13.496 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352821
+2026-06-14 02:46:13.496 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352821, 物料 3338, toDetect->getResult 442ms
+2026-06-14 02:46:13.501 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352862 触发ID 3338 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:13.504 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352848
+2026-06-14 02:46:13.504 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352848, 物料 3338, toDetect->getResult 450ms
+2026-06-14 02:46:13.513 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352862
+2026-06-14 02:46:13.513 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352862, 物料 3338, toDetect->getResult 459ms
+2026-06-14 02:46:13.522 INFO  [12452] [WuLiangYeProcess::doWork@370] 业务主干推出一个批次的结果 开始
+2026-06-14 02:46:13.523 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352821
+2026-06-14 02:46:13.524 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352810
+2026-06-14 02:46:13.525 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352862
+2026-06-14 02:46:13.525 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352848
+2026-06-14 02:46:14.200 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 3
+2026-06-14 02:46:14.200 INFO  [12452] [WuLiangYeProcess::onBridgeDataChanged@710] [WuLiangYe] PLC信号桥收到 3, 触发所有相机
+2026-06-14 02:46:14.205 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 0) to value(13)
+2026-06-14 02:46:14.311 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 13
+2026-06-14 02:46:14.350 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352821, 物料 3339, 触发->收图 150ms
+2026-06-14 02:46:14.351 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352862, 物料 3339, 触发->收图 151ms
+2026-06-14 02:46:14.352 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352810, 物料 3339, 触发->收图 152ms
+2026-06-14 02:46:14.353 DEBUG [12452] [CameraData::setReceiveImage@319] 相机 DA8352848, 物料 3339, 触发->收图 153ms
+2026-06-14 02:46:14.353 DEBUG [9400] [YOLODetector::doWork@204] 预检查完毕，预计可输入深度学习的图像数量 = 4
+2026-06-14 02:46:14.353 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352810, 物料 3339, 收图->toDetect 1ms
+2026-06-14 02:46:14.353 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352821, 物料 3339, 收图->toDetect 3ms
+2026-06-14 02:46:14.354 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352848, 物料 3339, 收图->toDetect 1ms
+2026-06-14 02:46:14.354 DEBUG [9400] [CameraData::setGoToDetect@342] 相机 DA8352862, 物料 3339, 收图->toDetect 3ms
+2026-06-14 02:46:14.354 DEBUG [9400] [YOLODetector::doWork@231] 深度学习接口开始推理，inImageSize = 4
+2026-06-14 02:46:14.790 INFO  [9400] [YOLODetector::doWork@278] 深度学习接口推理结束, outDefectListSize = 4, 耗时ms = 436
+2026-06-14 02:46:14.790 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352810 触发ID 3339 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:14.794 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352810
+2026-06-14 02:46:14.794 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352821 触发ID 3339 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:14.794 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352810, 物料 3339, toDetect->getResult 441ms
+2026-06-14 02:46:14.799 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352848 触发ID 3339 检测完成，isOK = 1, 结果 = OK
+2026-06-14 02:46:14.800 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352821
+2026-06-14 02:46:14.800 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352821, 物料 3339, toDetect->getResult 447ms
+2026-06-14 02:46:14.805 INFO  [9400] [YOLODetector::doWork@301] 相机 DA8352862 触发ID 3339 检测完成，isOK = 0, 结果 = HD
+2026-06-14 02:46:14.808 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352848
+2026-06-14 02:46:14.808 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352848, 物料 3339, toDetect->getResult 454ms
+2026-06-14 02:46:14.817 DEBUG [12452] [WuLiangYeProcess::onDetectFinished@657] [onDetectFinished] cameraID = DA8352862
+2026-06-14 02:46:14.817 DEBUG [12452] [CameraData::setBottleResult@297] 相机 DA8352862, 物料 3339, toDetect->getResult 463ms
+2026-06-14 02:46:14.825 INFO  [12452] [WuLiangYeProcess::doWork@370] 业务主干推出一个批次的结果 开始
+2026-06-14 02:46:14.829 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352821
+2026-06-14 02:46:14.829 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352810
+2026-06-14 02:46:14.829 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352862
+2026-06-14 02:46:14.829 DEBUG [12452] [WuLiangYeProcess::doWork@386]  正在推出一个数据结果，cameraUUID = DA8352848
+2026-06-14 02:46:14.829 INFO  [12452] [WuLiangYeProcess::doWork@394] 业务主干向PLC发送批次处理结果
+2026-06-14 02:46:14.829 INFO  [4456] [PLCClient::onWriteResult@211] Write detect result start address: 4
+2026-06-14 02:46:14.834 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 4) to value(1)
+2026-06-14 02:46:14.840 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 6) to value(1)
+2026-06-14 02:46:14.844 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 8) to value(1)
+2026-06-14 02:46:14.848 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 10) to value(1)
+2026-06-14 02:46:14.853 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 12) to value(1)
+2026-06-14 02:46:14.857 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 14) to value(1)
+2026-06-14 02:46:14.862 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 16) to value(1)
+2026-06-14 02:46:14.866 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 18) to value(1)
+2026-06-14 02:46:14.870 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 20) to value(1)
+2026-06-14 02:46:14.875 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 22) to value(1)
+2026-06-14 02:46:14.881 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 24) to value(2)
+2026-06-14 02:46:14.886 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 26) to value(1)
+2026-06-14 02:46:14.892 INFO  [4456] [PLCClient::writeInt@152] [PLCClinent] Write (DB: 1000, Offset: 2) to value(1)
+2026-06-14 02:46:15.407 INFO  [4456] [PLCClient::{ctor}::<lambda_26076016f3804903dceffeecdfe11af5>::operator ()@77] [PLCClinent] BridgeDataChanged: 0

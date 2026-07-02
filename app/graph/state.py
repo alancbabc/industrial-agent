@@ -22,6 +22,7 @@ class AgentState(TypedDict):
     # data_fetch 产出
     backend_data: dict[str, Any] | None
     production_analysis_payload: dict[str, Any] | None
+    defect_detection_payload: dict[str, Any] | None
 
     # math 路径
     computed_value: float | int | None

@@ -58,8 +58,8 @@ class AppSettings(BaseSettings):
         validation_alias="QWEN_CHAT_TEMPERATURE",
     )
 
-    # --- 生产数据后端（production_analysis → data_fetch）---
-    backend_mode: Literal["mock", "http"] = Field(
+    # --- 数据后端（production / defect → data_fetch）---
+    backend_mode: Literal["mock", "http", "db"] = Field(
         default="mock",
         validation_alias="BACKEND_MODE",
     )
@@ -67,6 +67,15 @@ class AppSettings(BaseSettings):
     backend_fetch_path: str = Field(
         default="/api/v1/production/batch-data",
         validation_alias="BACKEND_FETCH_PATH",
+    )
+    backend_defect_fetch_path: str = Field(
+        default="/api/v1/defect/batch-data",
+        validation_alias="BACKEND_DEFECT_FETCH_PATH",
+    )
+    db_dsn: str = Field(default="", validation_alias="DB_DSN")
+    db_log_source_file: str = Field(
+        default="app_20260613_180017.log",
+        validation_alias="DB_LOG_SOURCE_FILE",
     )
     backend_timeout_seconds: float = Field(
         default=10.0,
@@ -96,6 +105,9 @@ def app_settings_for_testing(**overrides: Any) -> AppSettings:
         "backend_mode": "mock",
         "backend_base_url": "",
         "backend_fetch_path": "/api/v1/production/batch-data",
+        "backend_defect_fetch_path": "/api/v1/defect/batch-data",
+        "db_dsn": "",
+        "db_log_source_file": "app_20260613_180017.log",
         "backend_timeout_seconds": 10.0,
         "backend_max_retries": 2,
         "skills_registry_path": "",

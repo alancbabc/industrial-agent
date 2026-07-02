@@ -14,7 +14,7 @@
 | `.gitignore` | 当前忽略**调试落盘**目录等（如 `industrial-agent-debug/`），避免将本地 JSON 提交入库。 |
 | `.env.example` | 环境变量**模板**（通义、后端、可选会话 ID 等）；复制为根目录 **`.env`** 后填写，应用通过 `app/core/config.py` 的 `AppSettings` 加载。 |
 | **`.env`** | 本机**私有**配置（含 API Key），**勿提交**；若不存在则通义相关配置为空，会走文档所述的失败回退。 |
-| `docs/` | 本目录：补充型文档，例如本文件的「全量目录说明」。 |
+| `docs/` | 补充型文档：[`BACKGROUND.md`](BACKGROUND.md)（业务与设备背景）、本文件（全量目录说明）。 |
 | `config/` | 运行时可加载的配置（如 Skill 注册表），与 `app` 内代码解耦。 |
 | `.cursor/` | Cursor 编辑器侧 Skill 等（给 IDE / Agent 阅读），不随 Python 包安装。 |
 | `app/` | **主包**：Agent 图、LLM、API、领域 Schema、Adapter、Skill/Tool 实现。 |

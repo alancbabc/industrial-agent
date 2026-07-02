@@ -158,7 +158,7 @@ class FlowIntentsTest(TestCase):
 
     @patch("app.agent.runner.dump_turn_artifacts")
     @patch("app.graph.nodes.build_general_chat_llm")
-    @patch("app.graph.nodes.fetch_production_backend_data")
+    @patch("app.graph.nodes.fetch_backend_data")
     @patch("app.graph.nodes.build_planner_llm")
     def test_production_fetch_failure_falls_back_to_llm(
         self,

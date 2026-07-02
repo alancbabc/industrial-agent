@@ -20,7 +20,12 @@ from app.schemas.chat import ChatResponse, ExecutionStep, ToolTraceEntry
 from app.schemas.data_request import DataRequest
 from app.schemas.result import Result
 from app.schemas.session_context import SessionContext
-from app.schemas.task_plan import GeneralChatTaskPlan, MathTaskPlan, ProductionTaskPlan
+from app.schemas.task_plan import (
+    DefectDetectionTaskPlan,
+    GeneralChatTaskPlan,
+    MathTaskPlan,
+    ProductionTaskPlan,
+)
 
 
 def _coerce_task_plan(raw: dict[str, Any] | None):
@@ -31,6 +36,8 @@ def _coerce_task_plan(raw: dict[str, Any] | None):
         return MathTaskPlan.model_validate(raw)
     if intent == "production_analysis":
         return ProductionTaskPlan.model_validate(raw)
+    if intent == "defect_detection":
+        return DefectDetectionTaskPlan.model_validate(raw)
     if intent == "general_chat":
         return GeneralChatTaskPlan.model_validate(raw)
     return None
@@ -48,6 +55,7 @@ def _resolve_session_context(merged: dict[str, str], updates: dict[str, str]) ->
         batch_id=post.get("batch_id"),
         line_id=post.get("line_id"),
         machine_id=post.get("machine_id"),
+        device_id=post.get("device_id"),
     )
 
 
@@ -77,6 +85,7 @@ def run_agent_turn(
         "data_request": None,
         "backend_data": None,
         "production_analysis_payload": None,
+        "defect_detection_payload": None,
         "computed_value": None,
         "tool_trace": [],
         "execution_steps": [],

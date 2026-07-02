@@ -1,0 +1,127 @@
+{
+  "batch_id": "B202506301030",
+  "line_id": "CAP-LINE-01",
+  "device_id": "DETECTOR-01",
+  "records": [
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 1,
+      "row": 1,
+      "camera_id": 1,
+      "cap_index": 1,
+      "result": "OK",
+      "defects": [],
+      "timestamp": "2026-06-30T10:30:01+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 1,
+      "row": 1,
+      "camera_id": 2,
+      "cap_index": 2,
+      "result": "NG",
+      "defects": [{"type": "scratch", "confidence": 0.91, "bbox": [120, 80, 30, 25]}],
+      "timestamp": "2026-06-30T10:30:02+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 1,
+      "row": 1,
+      "camera_id": 3,
+      "cap_index": 3,
+      "result": "OK",
+      "defects": [],
+      "timestamp": "2026-06-30T10:30:03+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 1,
+      "row": 1,
+      "camera_id": 4,
+      "cap_index": 4,
+      "result": "OK",
+      "defects": [],
+      "timestamp": "2026-06-30T10:30:04+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 2,
+      "row": 2,
+      "camera_id": 1,
+      "cap_index": 5,
+      "result": "OK",
+      "defects": [],
+      "timestamp": "2026-06-30T10:30:11+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 2,
+      "row": 2,
+      "camera_id": 2,
+      "cap_index": 6,
+      "result": "NG",
+      "defects": [{"type": "dent", "confidence": 0.87, "bbox": [95, 110, 28, 22]}],
+      "timestamp": "2026-06-30T10:30:12+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 2,
+      "row": 2,
+      "camera_id": 3,
+      "cap_index": 7,
+      "result": "NG",
+      "defects": [{"type": "scratch", "confidence": 0.84, "bbox": [140, 60, 20, 18]}],
+      "timestamp": "2026-06-30T10:30:13+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 2,
+      "row": 2,
+      "camera_id": 4,
+      "cap_index": 8,
+      "result": "OK",
+      "defects": [],
+      "timestamp": "2026-06-30T10:30:14+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 3,
+      "row": 3,
+      "camera_id": 1,
+      "cap_index": 9,
+      "result": "OK",
+      "defects": [],
+      "timestamp": "2026-06-30T10:30:21+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 3,
+      "row": 3,
+      "camera_id": 2,
+      "cap_index": 10,
+      "result": "NG",
+      "defects": [{"type": "stain", "confidence": 0.79, "bbox": [88, 92, 24, 20]}],
+      "timestamp": "2026-06-30T10:30:22+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 3,
+      "row": 3,
+      "camera_id": 3,
+      "cap_index": 11,
+      "result": "OK",
+      "defects": [],
+      "timestamp": "2026-06-30T10:30:23+08:00"
+    },
+    {
+      "batch_id": "B202506301030",
+      "scan_pass": 3,
+      "row": 3,
+      "camera_id": 4,
+      "cap_index": 12,
+      "result": "OK",
+      "defects": [],
+      "timestamp": "2026-06-30T10:30:24+08:00"
+    }
+  ]
+}

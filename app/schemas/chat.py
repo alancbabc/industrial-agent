@@ -11,6 +11,7 @@ from app.schemas.data_request import DataRequest
 from app.schemas.result import Result
 from app.schemas.session_context import SessionContext
 from app.schemas.task_plan import (
+    DefectDetectionTaskPlan,
     GeneralChatTaskPlan,
     MathTaskPlan,
     ProductionTaskPlan,
@@ -68,14 +69,16 @@ class ChatResponse(BaseModel):
         default_factory=list,
         description="按顺序说明 Planner→Orchestrator→Skill/Tool→Result→Answer 在做什么",
     )
-    task_plan: MathTaskPlan | ProductionTaskPlan | GeneralChatTaskPlan | None = Field(
+    task_plan: (
+        MathTaskPlan | ProductionTaskPlan | DefectDetectionTaskPlan | GeneralChatTaskPlan | None
+    ) = Field(
         default=None, description="Planner 输出的 TaskPlan",
     )
     data_request: DataRequest | None = Field(
-        default=None, description="发往后端的数据需求声明（仅 production_analysis）",
+        default=None, description="发往后端的数据需求声明（production / defect 路径）",
     )
     backend_data: BackendData | None = Field(
-        default=None, description="后端返回的原始数据（仅 production_analysis）",
+        default=None, description="后端返回的原始数据（production / defect 路径）",
     )
     tool_trace: list[ToolTraceEntry] = Field(
         default_factory=list,

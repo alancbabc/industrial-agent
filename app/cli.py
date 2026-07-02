@@ -31,7 +31,8 @@ def main() -> None:
     session_id = os.getenv("INDUSTRIAL_AGENT_SESSION_ID", "").strip() or str(uuid4())
     print(
         "Industrial Agent — 可以像日常聊天一样提问（如「你好」），也支持算术（1+1）"
-        "与产线问题（如 M001 今天效率如何）。输入 q 退出。\n"
+        "、产线问题（如 M001 今天效率如何）与瓶盖缺陷分析（如「上一批 NG 情况」）。"
+        "输入 q 退出。\n"
         f"本会话 session_id={session_id}（也可用环境变量 INDUSTRIAL_AGENT_SESSION_ID 固定）\n"
         "（调试：--json 或 INDUSTRIAL_AGENT_CLI_JSON=1 可查看完整 JSON）\n"
     )

@@ -118,6 +118,8 @@ def dump_turn_artifacts(
     ])
     if state.get("production_analysis_payload") is not None:
         artifacts.append(("07_production_analysis_payload", state.get("production_analysis_payload")))
+    if state.get("defect_detection_payload") is not None:
+        artifacts.append(("08_defect_detection_payload", state.get("defect_detection_payload")))
     artifacts.append(("99_chat_response", response))
 
     dumped: list[Path] = []

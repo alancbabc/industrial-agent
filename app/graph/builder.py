@@ -1,11 +1,13 @@
-"""编译 LangGraph：双路径 — math / production_analysis。"""
+"""编译 LangGraph：math / production / defect / general_chat。"""
 
 from __future__ import annotations
 
 from langgraph.graph import END, START, StateGraph
 
 from app.graph.nodes import (
+    node_answer_defect,
     node_answer_production,
+    node_compute_defect,
     node_compute_production,
     node_data_fetch,
     node_execute_math,
@@ -13,6 +15,7 @@ from app.graph.nodes import (
     node_general_chat,
     node_orchestrator,
     node_planner,
+    route_after_data_fetch,
     route_after_orchestrator,
     route_after_planner,
 )
@@ -25,8 +28,8 @@ def build_agent_graph():
     ::
 
         START → planner → orchestrator ──┬── execute_math → finalize → END
-                                        ├── data_fetch  → compute_production
-                                        │                → answer_production → END
+                                        ├── data_fetch ──┬→ compute_production → answer_production → END
+                                        │                └→ compute_defect → answer_defect → END
                                         ├── general_chat → END
                                          └── finalize    → END
     """
@@ -39,6 +42,8 @@ def build_agent_graph():
     g.add_node("general_chat", node_general_chat)
     g.add_node("compute_production", node_compute_production)
     g.add_node("answer_production", node_answer_production)
+    g.add_node("compute_defect", node_compute_defect)
+    g.add_node("answer_defect", node_answer_defect)
     g.add_node("finalize", node_finalize)
 
     g.add_edge(START, "planner")
@@ -58,9 +63,19 @@ def build_agent_graph():
         },
     )
     g.add_edge("execute_math", "finalize")
-    g.add_edge("data_fetch", "compute_production")
+    g.add_conditional_edges(
+        "data_fetch",
+        route_after_data_fetch,
+        {
+            "compute_production": "compute_production",
+            "compute_defect": "compute_defect",
+            "finalize": "finalize",
+        },
+    )
     g.add_edge("compute_production", "answer_production")
+    g.add_edge("compute_defect", "answer_defect")
     g.add_edge("answer_production", END)
+    g.add_edge("answer_defect", END)
     g.add_edge("general_chat", END)
     g.add_edge("finalize", END)
 

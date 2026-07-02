@@ -1,3 +1,8 @@
+# 本地 SQLite 检测 log 库（勿提交）
+data/detection.db
+data/detection_run_demo.db
+data/defect_analysis*.json
+
 # 调试 JSON 落盘
 industrial-agent-debug/
 

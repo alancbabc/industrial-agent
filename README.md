@@ -2,6 +2,8 @@
 
 工业场景 Agent + Skills 最小 demo（**Python 3.11**，**LangChain 1.2.x**，**LangGraph 1.1.x**，**通义千问** 经 DashScope OpenAI 兼容接口）。
 
+> **业务背景**（五粮液瓶盖缺陷检测、四相机三排扫描、log 入库与 DLL 交付目标）：见 [`docs/BACKGROUND.md`](docs/BACKGROUND.md)。
+
 ## 核心目标
 
 程序内部仍以 **`ChatResponse` 固定 JSON** 组装结果（便于落盘与对接）；**CLI 默认只打印自然语言答复**。主链路为：
@@ -10,6 +12,7 @@
 
 - **math_expression**：无后端，表达式安全求值。
 - **production_analysis**：`mock_backend` 按 `DataRequest.required_fields` 返回数据；**指标由纯代码节点计算**，第二次 LLM 只组织自然语言。
+- **defect_detection**（五粮液瓶盖缺陷检测）：`mock_defect_backend` 按检测 log 聚合返回；**NG 率/缺陷分布由纯代码计算**，第二次 LLM 只解读统计结果。
 
 ## 1. 环境与安装
 
@@ -73,6 +76,7 @@ python -m app.cli
 
 - `1+1`、`帮我算 2*(3+4)` → `math_expression`
 - `M001 今天效率如何` → `production_analysis`
+- `上一批瓶盖缺陷情况怎么样`、`Camera2 今天 NG 多吗` → `defect_detection`
 - `你好`、`你是谁` → `general_chat`（普通聊天分支）
 
 输入 `q` / `quit` / `exit` 退出。
@@ -80,13 +84,13 @@ python -m app.cli
 ### 会话与多轮上下文（Phase 1）
 
 - **CLI**：每次启动会生成一个 `session_id` 并打印；同一进程内多轮对话**共享**该会话记忆。也可通过环境变量 **`INDUSTRIAL_AGENT_SESSION_ID`** 固定会话 ID（便于重启后仍沿用同一 key，记忆仍为进程内，重启后清空）。
-- **HTTP `POST /chat`**：请求体可选 `session_id`、`context`（`batch_id` / `line_id` / `machine_id`）。显式 `context` 会**覆盖**该会话已记住的同名字段。
+- **HTTP `POST /chat`**：请求体可选 `session_id`、`context`（`batch_id` / `line_id` / `machine_id` / `device_id`）。显式 `context` 会**覆盖**该会话已记住的同名字段。
 - **响应**：`ChatResponse` 含 `session_id` 与 `resolved_session`（本轮合并后的上下文；取数成功后可能写入 `machine_id` 等）。
 - **实现**：`app/core/session_store.py` 为**进程内**字典；单机 demo 足够，后续可换 Redis/SQLite。
 
 **Agent 与扩展**：当前已是「Planner 路由 + LangGraph 状态 + Skill/Tool/后端」的 Agent 形态；新增业务时主要在 `config/skills.yaml` 注册 Skill、实现对应模块并在图中接入路由，**不是**在「非 Agent」和「Agent」之间切换，而是**在同一套编排上增加能力**。
 
-## 4. 三条业务路径
+## 4. 四条业务路径
 
 此外支持 `general_chat`：不走 Skill/Tool 或后端，直接由 `build_general_chat_llm()` 自然语言回复（如问候、闲聊、开放问答）。**明显寒暄类输入**可经规则快路径**跳过 Planner LLM**（见 `app/graph/nodes.py` 中 `_is_conversational_turn`），仅调用通用聊天一次。
 
@@ -107,12 +111,74 @@ python -m app.cli
 - `node_compute_production`：**纯代码**计算指标并生成 `result`
 - `node_answer_production`：第二次 LLM **仅**润色/组织中文答复（不承担数值计算）
 
+### C. `defect_detection`（五粮液瓶盖缺陷检测）
+
+- Planner 产出执行计划 + `DataRequest(intent=defect_detection, required_fields=[...])`
+- `mock_defect_backend` 从 [`data_example/mock_batch_001.json`](data_example/mock_batch_001.json) 聚合 12 瓶盖检测 log
+- `node_compute_defect`：**纯代码**计算 NG 率、缺陷类型/相机/排次分布
+- `node_answer_defect`：第二次 LLM **仅**解读统计结果（不改写数值）
+
+示例数据说明见 [`data_example/README.md`](data_example/README.md)。
+
+### C.1 时间窗口全量分析 + LLM 故障排查（db 模式）
+
+1. **配置 `.env`**（除 `DASHSCOPE_API_KEY` 外）：
+
+```bash
+BACKEND_MODE=db
+DB_DSN=sqlite:///data/detection.db
+DB_LOG_SOURCE_FILE=log_snippet.txt
+```
+
+2. **导入 log 并物化**（建议大 log 使用 `--materialize`）：
+
+```bash
+python scripts/import_detection_log.py \
+  --log data_example/log_snippet.txt \
+  --replace --materialize
+```
+
+3. **一键时间窗口分析**（确定性取数 + 四维度统计 + 通义故障排查）：
+
+```bash
+python scripts/run_defect_analysis.py \
+  --time-start "2026-06-14 02:46:00" \
+  --time-end "2026-06-14 02:47:00" \
+  --question "该时段 NG 原因是什么？如何排查？" \
+  --invoke-llm
+```
+
+- 统计维度：`overall` / `by_group` / `by_camera` / `by_scan` / NG cap 明细
+- LLM 输入含 [`docs/BACKGROUND.md`](docs/BACKGROUND.md) 裁剪背景 + 预计算观察结论
+- Agent CLI 路径同样支持：用户描述时间段时 Planner 会填充 `time_range_*` 并默认请求 `detection_stats`
+
+### C.2 已验证的时间窗口（测试日期 2026-07-02）
+
+设备 log 时间戳均为 **UTC+8**。`app_20260613_180017.log` 覆盖 **2026-06-14 02:45:33 ~ 08:32:17**（约 5.8 小时）。
+
+| 场景 | log 文件 | 查询时间窗口 | 统计摘要 |
+|------|----------|--------------|----------|
+| snippet 全量 | `log_snippet.txt` | `02:45:50` ~ `02:46:15` | 24 cap，1 NG（4.17%），2 组 |
+| 10 分钟窗口 | `app_20260613_180017.log` | `02:45:33` ~ `02:55:33` | 336 cap，10 NG（2.98%），28 组 |
+| 单组 NG | `log_snippet.txt` | `02:46:00` ~ `02:47:00` | 12 cap，1 NG（8.33%），G3337 |
+
+10 分钟窗口全链路命令示例：
+
+```bash
+python scripts/run_defect_analysis.py \
+  --time-start "2026-06-14 02:45:33" \
+  --time-end "2026-06-14 02:55:33" \
+  --question "这10分钟检测异常有哪些？" \
+  --invoke-llm
+```
+
 ## 5. LLM 调用次数（当前实现）
 
 | 路径 | 次数 | 说明 |
 |------|------|------|
 | math | 2 | Planner + finalize（生成 `answer`） |
 | production | 2 | Planner + answer_production（计算已在代码节点完成） |
+| defect | 2 | Planner + answer_defect（缺陷统计已在代码节点完成） |
 | general_chat | 1 或 2 | **1**：日常寒暄**规则快路径**（不调用 Planner，仅 `build_general_chat_llm`）；**2**：经完整 Planner 判为 `general_chat` 后，再 `general_chat` 节点。 |
 
 若见「未配置通义 API」等提示，说明本轮**未成功调用**通义（多为 Key/网络），并非模型「复读你的输入」。
@@ -125,7 +191,7 @@ python -m app.cli
 
 - `request_id`、`session_id`、`resolved_session`（Phase 1 多轮上下文）
 - `execution_steps`、`task_plan`
-- `data_request`、`backend_data`（仅 production）
+- `data_request`、`backend_data`（production / defect 路径）
 - `tool_trace`、`result`、`answer`、`error`
 
 `result` 为 `type=object`，含 `generated_at` 与 `data.timestamp`（详见 `app/schemas/result.py`）。
@@ -193,20 +259,28 @@ app/
     builder.py                # 编译图与路由
   operators/
     production.py             # production 路径确定性指标计算
+    defect.py                 # defect_detection 路径缺陷统计
   llm/
     qwen.py                   # Qwen 工厂 + extract_text_from_llm_message
   schemas/                    # TaskPlan、PlannerDecision、Result、ChatResponse 等契约
   services/
     mock_backend.py
+    mock_defect_backend.py
+    db_backend.py             # DB stub（Phase 2）
   skills/
     registry.py               # 加载 skills.yaml
     math_expression.py
   tools/
     calculator.py
     math_safe.py
+data_example/
+  mock_batch_001.json         # 瓶盖检测 log 样例
+  README.md
 tests/
   test_planner_decision.py
   test_production_operators.py
+  test_defect_operators.py
+  test_defect_flow.py
 ```
 
 ## 9. FastAPI 入口
