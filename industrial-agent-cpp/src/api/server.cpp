@@ -97,8 +97,8 @@ static HttpResponse handle_chat(const HttpRequest& req) {
     try {
         auto json = nlohmann::json::parse(req.body);
 
-        String message = json.contains("message") ? json["message"].get<String>() : "";
-        String session_id = json.contains("session_id") ? json["session_id"].get<String>() : "default";
+        String message = json.contains("message") ? json["message"].get<std::string>() : "";
+        String session_id = json.contains("session_id") ? json["session_id"].get<std::string>() : "default";
 
         Optional<SessionContext> context;
         if (json.contains("context") && !json["context"].is_null()) {

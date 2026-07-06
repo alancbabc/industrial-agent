@@ -13,13 +13,13 @@ json ErrorResponse::to_json() const {
 
 ErrorResponse ErrorResponse::from_json(const json& j) {
     ErrorResponse e;
-    e.error = j.at("error").get<String>();
-    e.message = j.at("message").get<String>();
+    e.error = j.at("error").get<std::string>();
+    e.message = j.at("message").get<std::string>();
     if (j.contains("request_id") && !j["request_id"].is_null()) {
-        e.request_id = j["request_id"].get<String>();
+        e.request_id = j["request_id"].get<std::string>();
     }
     if (j.contains("detail") && !j["detail"].is_null()) {
-        e.detail = j["detail"].get<String>();
+        e.detail = j["detail"].get<std::string>();
     }
     return e;
 }

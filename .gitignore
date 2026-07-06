@@ -1,7 +1,10 @@
 # 本地 SQLite 检测 log 库（勿提交）
 data/detection.db
 data/detection_run_demo.db
+data/test_third_party.db
 data/defect_analysis*.json
+data/cpp_e2e_*.json
+data/python_e2e_*.json
 
 # 调试 JSON 落盘
 industrial-agent-debug/
@@ -28,6 +31,8 @@ venv/
 # C++ 构建产物
 industrial-agent-cpp/build/
 industrial-agent-cpp/build2/
+Testing/
+*.o
 *.obj
 *.lib
 *.exp

@@ -13,8 +13,8 @@ json PlanStep::to_json() const {
 PlanStep PlanStep::from_json(const json& j) {
     PlanStep s;
     s.step = j.at("step").get<Int>();
-    s.action = j.at("action").get<String>();
-    s.description = j.at("description").get<String>();
+    s.action = j.at("action").get<std::string>();
+    s.description = j.at("description").get<std::string>();
     return s;
 }
 
@@ -34,7 +34,7 @@ json PlanningOutput::to_json() const {
 
 PlanningOutput PlanningOutput::from_json(const json& j) {
     PlanningOutput out;
-    out.analysis_goal = j.at("analysis_goal").get<String>();
+    out.analysis_goal = j.at("analysis_goal").get<std::string>();
     if (j.contains("steps") && j["steps"].is_array()) {
         const json& steps_array = j["steps"];
         for (size_t i = 0; i < steps_array.size(); ++i) {
@@ -44,7 +44,7 @@ PlanningOutput PlanningOutput::from_json(const json& j) {
     if (j.contains("required_fields") && j["required_fields"].is_array()) {
         const json& fields_array = j["required_fields"];
         for (size_t i = 0; i < fields_array.size(); ++i) {
-            out.required_fields.push_back(fields_array[i].get<String>());
+            out.required_fields.push_back(fields_array[i].get<std::string>());
         }
     }
     return out;

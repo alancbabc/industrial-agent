@@ -18,6 +18,7 @@ namespace industrial_agent {
 
 using String = std::string;
 using Int = int;
+using Int64 = long long;
 using Double = double;
 using Bool = bool;
 using Timestamp = std::chrono::system_clock::time_point;

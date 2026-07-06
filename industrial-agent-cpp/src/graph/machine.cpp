@@ -6,6 +6,7 @@
 #include "graph/nodes/data_fetch.h"
 #include "graph/nodes/compute_production.h"
 #include "graph/nodes/answer_production.h"
+#include "graph/nodes/defect_pipeline.h"
 #include "graph/nodes/general_chat.h"
 #include "core/session_store.h"
 #include "core/debug_dump.h"
@@ -30,6 +31,7 @@ void AgentStateMachine::build_graph() {
     nodes_.emplace(NodeName::DATA_FETCH, NodeDef("data_fetch", DATA_FETCH_node));
     nodes_.emplace(NodeName::COMPUTE_PRODUCTION, NodeDef("compute_production", COMPUTE_PRODUCTION_node));
     nodes_.emplace(NodeName::ANSWER_PRODUCTION, NodeDef("answer_production", ANSWER_PRODUCTION_node));
+    nodes_.emplace(NodeName::DEFECT_PIPELINE, NodeDef("defect_pipeline", DEFECT_PIPELINE_node));
     nodes_.emplace(NodeName::GENERAL_CHAT, NodeDef("general_chat", GENERAL_CHAT_node));
     nodes_.emplace(NodeName::ROUTER, NodeDef("router", ROUTER_node));
     nodes_.emplace(NodeName::END, NodeDef("end", END_node));
@@ -111,6 +113,7 @@ String AgentStateMachine::node_name_to_string(NodeName node) {
         case NodeName::DATA_FETCH: return "data_fetch";
         case NodeName::COMPUTE_PRODUCTION: return "compute_production";
         case NodeName::ANSWER_PRODUCTION: return "answer_production";
+        case NodeName::DEFECT_PIPELINE: return "defect_pipeline";
         case NodeName::GENERAL_CHAT: return "general_chat";
         case NodeName::ROUTER: return "router";
         case NodeName::END: return "end";
@@ -129,6 +132,8 @@ NodeName AgentStateMachine::route_orchestrator(const AgentState& state) {
         return NodeName::MATH_EXECUTOR;
     } else if (intent == INTENT_PRODUCTION_ANALYSIS) {
         return NodeName::DATA_FETCH;
+    } else if (intent == INTENT_DEFECT_DETECTION) {
+        return NodeName::DEFECT_PIPELINE;
     } else if (intent == INTENT_GENERAL_CHAT) {
         return NodeName::GENERAL_CHAT;
     }
@@ -205,9 +210,9 @@ json AgentState::to_json() const {
 
 AgentState AgentState::from_json(const json& j) {
     AgentState state;
-    state.request_id = j.contains("request_id") ? j["request_id"].get<String>() : "";
-    state.user_message = j.contains("user_message") ? j["user_message"].get<String>() : "";
-    state.session_id = j.contains("session_id") ? j["session_id"].get<String>() : "default";
+    state.request_id = j.contains("request_id") ? j["request_id"].get<std::string>() : "";
+    state.user_message = j.contains("user_message") ? j["user_message"].get<std::string>() : "";
+    state.session_id = j.contains("session_id") ? j["session_id"].get<std::string>() : "default";
 
     if (j.contains("planner_decision") && !j["planner_decision"].is_null()) {
         state.planner_decision = PlannerDecision::from_json(j["planner_decision"]);
@@ -225,10 +230,10 @@ AgentState AgentState::from_json(const json& j) {
         state.result = Result::from_json(j["result"]);
     }
     if (j.contains("answer") && !j["answer"].is_null()) {
-        state.answer = j["answer"].get<String>();
+        state.answer = j["answer"].get<std::string>();
     }
     if (j.contains("error") && !j["error"].is_null()) {
-        state.error = j["error"].get<String>();
+        state.error = j["error"].get<std::string>();
     }
 
     if (j.contains("tool_trace") && j["tool_trace"].is_array()) {

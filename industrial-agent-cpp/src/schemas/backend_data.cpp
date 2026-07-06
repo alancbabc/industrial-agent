@@ -49,10 +49,10 @@ json BackendData::to_json() const {
 BackendData BackendData::from_json(const json& j) {
     BackendData data;
     if (j.contains("machine_id") && !j["machine_id"].is_null()) {
-        data.machine_id = j["machine_id"].get<String>();
+        data.machine_id = j["machine_id"].get<std::string>();
     }
     if (j.contains("machine_start_time") && !j["machine_start_time"].is_null()) {
-        data.machine_start_time = parse_iso_time(j["machine_start_time"].get<String>());
+        data.machine_start_time = parse_iso_time(j["machine_start_time"].get<std::string>());
     }
     if (j.contains("output_count") && !j["output_count"].is_null()) {
         data.output_count = j["output_count"].get<Int>();

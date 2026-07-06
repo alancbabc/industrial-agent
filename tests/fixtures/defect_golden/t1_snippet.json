@@ -1,0 +1,343 @@
+{
+  "query": {
+    "time_range_start": "2026-06-14T02:45:50+08:00",
+    "time_range_end": "2026-06-14T02:46:15+08:00",
+    "backend_mode": "db",
+    "db_dsn": "sqlite:///data/detection.db",
+    "db_log_source_file": "app_20260613_180017.log"
+  },
+  "observations": [
+    "共检测 24 个瓶盖，NG 1 个，不良率 4.17%。",
+    "主要缺陷类型为 HD，占缺陷事件 100.0%。",
+    "NG 最多的相机为 camera_DA8352862，共 1 个 NG。",
+    "平均 YOLO 推理耗时 517 ms。",
+    "NG 率最高的分析组为 G3337，NG 1/12 （8.33%）。",
+    "NG 率最高的相机为 DA8352862，NG 1/6 （16.67%）。",
+    "YOLO 推理偏慢的扫描 S3334，耗时 741 ms。",
+    "2 个分析组未检测到 PLC 批次回写完成信号（plc_group_complete=false）。"
+  ],
+  "llm_stats_view": {
+    "overall": {
+      "total_caps": 24,
+      "ok_count": 23,
+      "ng_count": 1,
+      "ng_rate": 0.0417,
+      "defect_by_type": {
+        "HD": 1
+      },
+      "defect_by_scan_pass": {
+        "pass_3": 1
+      },
+      "avg_latency_trigger_to_receive_ms": 151.42,
+      "avg_latency_receive_to_detect_ms": 2.24,
+      "avg_latency_todetect_to_result_ms": 532.12,
+      "time_range_start": "2026-06-14T02:45:51.516000+08:00",
+      "time_range_end": "2026-06-14T02:46:14.805000+08:00",
+      "avg_yolo_infer_ms": 517.0,
+      "scan_count": 6,
+      "group_count": 2,
+      "line_id": "CAP-LINE-01",
+      "device_id": "DETECTOR-01"
+    },
+    "by_group": {
+      "G3334": {
+        "total_caps": 12,
+        "ok_count": 12,
+        "ng_count": 0,
+        "ng_rate": 0.0,
+        "defect_by_type": {},
+        "defect_by_scan_pass": {},
+        "avg_latency_trigger_to_receive_ms": 151.42,
+        "avg_latency_receive_to_detect_ms": 2.12,
+        "avg_latency_todetect_to_result_ms": 551.75,
+        "time_range_start": "2026-06-14T02:45:51.516000+08:00",
+        "time_range_end": "2026-06-14T02:45:53.876000+08:00",
+        "group_id": "G3334",
+        "batch_id": "B3334",
+        "trigger_ids": [
+          3334,
+          3335,
+          3336
+        ],
+        "scan_count": 3,
+        "plc_group_complete": false,
+        "timestamp_start": "2026-06-14T02:45:51.516000+08:00",
+        "timestamp_end": "2026-06-14T02:45:53.876000+08:00",
+        "avg_yolo_infer_ms": 536.33
+      },
+      "G3337": {
+        "total_caps": 12,
+        "ok_count": 11,
+        "ng_count": 1,
+        "ng_rate": 0.0833,
+        "defect_by_type": {
+          "HD": 1
+        },
+        "defect_by_scan_pass": {
+          "pass_3": 1
+        },
+        "avg_latency_trigger_to_receive_ms": 151.42,
+        "avg_latency_receive_to_detect_ms": 2.33,
+        "avg_latency_todetect_to_result_ms": 512.5,
+        "time_range_start": "2026-06-14T02:46:12.355000+08:00",
+        "time_range_end": "2026-06-14T02:46:14.805000+08:00",
+        "group_id": "G3337",
+        "batch_id": "B3337",
+        "trigger_ids": [
+          3337,
+          3338,
+          3339
+        ],
+        "scan_count": 3,
+        "plc_group_complete": false,
+        "timestamp_start": "2026-06-14T02:46:12.355000+08:00",
+        "timestamp_end": "2026-06-14T02:46:14.805000+08:00",
+        "avg_yolo_infer_ms": 497.67
+      }
+    },
+    "by_camera": {
+      "DA8352810": {
+        "total_caps": 6,
+        "ok_count": 6,
+        "ng_count": 0,
+        "ng_rate": 0.0,
+        "defect_by_type": {},
+        "defect_by_scan_pass": {},
+        "avg_latency_trigger_to_receive_ms": 151.5,
+        "avg_latency_receive_to_detect_ms": 1.6,
+        "avg_latency_todetect_to_result_ms": 521.83,
+        "time_range_start": "2026-06-14T02:45:51.516000+08:00",
+        "time_range_end": "2026-06-14T02:46:14.790000+08:00",
+        "camera_uuid": "DA8352810"
+      },
+      "DA8352821": {
+        "total_caps": 6,
+        "ok_count": 6,
+        "ng_count": 0,
+        "ng_rate": 0.0,
+        "defect_by_type": {},
+        "defect_by_scan_pass": {},
+        "avg_latency_trigger_to_receive_ms": 151.0,
+        "avg_latency_receive_to_detect_ms": 2.75,
+        "avg_latency_todetect_to_result_ms": 527.33,
+        "time_range_start": "2026-06-14T02:45:51.521000+08:00",
+        "time_range_end": "2026-06-14T02:46:14.794000+08:00",
+        "camera_uuid": "DA8352821"
+      },
+      "DA8352848": {
+        "total_caps": 6,
+        "ok_count": 6,
+        "ng_count": 0,
+        "ng_rate": 0.0,
+        "defect_by_type": {},
+        "defect_by_scan_pass": {},
+        "avg_latency_trigger_to_receive_ms": 152.67,
+        "avg_latency_receive_to_detect_ms": 1.0,
+        "avg_latency_todetect_to_result_ms": 535.67,
+        "time_range_start": "2026-06-14T02:45:51.526000+08:00",
+        "time_range_end": "2026-06-14T02:46:14.799000+08:00",
+        "camera_uuid": "DA8352848"
+      },
+      "DA8352862": {
+        "total_caps": 6,
+        "ok_count": 5,
+        "ng_count": 1,
+        "ng_rate": 0.1667,
+        "defect_by_type": {
+          "HD": 1
+        },
+        "defect_by_scan_pass": {
+          "pass_3": 1
+        },
+        "avg_latency_trigger_to_receive_ms": 150.5,
+        "avg_latency_receive_to_detect_ms": 2.83,
+        "avg_latency_todetect_to_result_ms": 543.67,
+        "time_range_start": "2026-06-14T02:45:51.531000+08:00",
+        "time_range_end": "2026-06-14T02:46:14.805000+08:00",
+        "camera_uuid": "DA8352862"
+      }
+    },
+    "by_scan": {
+      "S3334": {
+        "total_caps": 4,
+        "ok_count": 4,
+        "ng_count": 0,
+        "ng_rate": 0.0,
+        "defect_by_type": {},
+        "defect_by_scan_pass": {},
+        "avg_latency_trigger_to_receive_ms": 151.75,
+        "avg_latency_receive_to_detect_ms": 1.0,
+        "avg_latency_todetect_to_result_ms": 756.75,
+        "time_range_start": "2026-06-14T02:45:51.516000+08:00",
+        "time_range_end": "2026-06-14T02:45:51.531000+08:00",
+        "scan_id": "S3334",
+        "trigger_id": 3334,
+        "scan_pass": 1,
+        "group_id": "G3334",
+        "yolo_image_count": 4,
+        "yolo_infer_ms": 741,
+        "timestamp_start": "2026-06-14T02:45:50.775000+08:00",
+        "timestamp_end": "2026-06-14T02:45:51.516000+08:00"
+      },
+      "S3335": {
+        "total_caps": 4,
+        "ok_count": 4,
+        "ng_count": 0,
+        "ng_rate": 0.0,
+        "defect_by_type": {},
+        "defect_by_scan_pass": {},
+        "avg_latency_trigger_to_receive_ms": 151.25,
+        "avg_latency_receive_to_detect_ms": 2.33,
+        "avg_latency_todetect_to_result_ms": 445.75,
+        "time_range_start": "2026-06-14T02:45:52.535000+08:00",
+        "time_range_end": "2026-06-14T02:45:52.553000+08:00",
+        "scan_id": "S3335",
+        "trigger_id": 3335,
+        "scan_pass": 2,
+        "group_id": "G3334",
+        "yolo_image_count": 4,
+        "yolo_infer_ms": 431,
+        "timestamp_start": "2026-06-14T02:45:52.104000+08:00",
+        "timestamp_end": "2026-06-14T02:45:52.535000+08:00"
+      },
+      "S3336": {
+        "total_caps": 4,
+        "ok_count": 4,
+        "ng_count": 0,
+        "ng_rate": 0.0,
+        "defect_by_type": {},
+        "defect_by_scan_pass": {},
+        "avg_latency_trigger_to_receive_ms": 151.25,
+        "avg_latency_receive_to_detect_ms": 2.67,
+        "avg_latency_todetect_to_result_ms": 452.75,
+        "time_range_start": "2026-06-14T02:45:53.862000+08:00",
+        "time_range_end": "2026-06-14T02:45:53.876000+08:00",
+        "scan_id": "S3336",
+        "trigger_id": 3336,
+        "scan_pass": 3,
+        "group_id": "G3334",
+        "yolo_image_count": 4,
+        "yolo_infer_ms": 437,
+        "timestamp_start": "2026-06-14T02:45:53.425000+08:00",
+        "timestamp_end": "2026-06-14T02:45:53.862000+08:00"
+      },
+      "S3337": {
+        "total_caps": 4,
+        "ok_count": 4,
+        "ng_count": 0,
+        "ng_rate": 0.0,
+        "defect_by_type": {},
+        "defect_by_scan_pass": {},
+        "avg_latency_trigger_to_receive_ms": 151.0,
+        "avg_latency_receive_to_detect_ms": 4.0,
+        "avg_latency_todetect_to_result_ms": 639.25,
+        "time_range_start": "2026-06-14T02:46:12.355000+08:00",
+        "time_range_end": "2026-06-14T02:46:12.372000+08:00",
+        "scan_id": "S3337",
+        "trigger_id": 3337,
+        "scan_pass": 1,
+        "group_id": "G3337",
+        "yolo_image_count": 4,
+        "yolo_infer_ms": 625,
+        "timestamp_start": "2026-06-14T02:46:11.730000+08:00",
+        "timestamp_end": "2026-06-14T02:46:12.355000+08:00"
+      },
+      "S3338": {
+        "total_caps": 4,
+        "ok_count": 4,
+        "ng_count": 0,
+        "ng_rate": 0.0,
+        "defect_by_type": {},
+        "defect_by_scan_pass": {},
+        "avg_latency_trigger_to_receive_ms": 151.75,
+        "avg_latency_receive_to_detect_ms": 2.25,
+        "avg_latency_todetect_to_result_ms": 447.0,
+        "time_range_start": "2026-06-14T02:46:13.487000+08:00",
+        "time_range_end": "2026-06-14T02:46:13.501000+08:00",
+        "scan_id": "S3338",
+        "trigger_id": 3338,
+        "scan_pass": 2,
+        "group_id": "G3337",
+        "yolo_image_count": 4,
+        "yolo_infer_ms": 432,
+        "timestamp_start": "2026-06-14T02:46:13.054000+08:00",
+        "timestamp_end": "2026-06-14T02:46:13.486000+08:00"
+      },
+      "S3339": {
+        "total_caps": 4,
+        "ok_count": 3,
+        "ng_count": 1,
+        "ng_rate": 0.25,
+        "defect_by_type": {
+          "HD": 1
+        },
+        "defect_by_scan_pass": {
+          "pass_3": 1
+        },
+        "avg_latency_trigger_to_receive_ms": 151.5,
+        "avg_latency_receive_to_detect_ms": 2.0,
+        "avg_latency_todetect_to_result_ms": 451.25,
+        "time_range_start": "2026-06-14T02:46:14.790000+08:00",
+        "time_range_end": "2026-06-14T02:46:14.805000+08:00",
+        "scan_id": "S3339",
+        "trigger_id": 3339,
+        "scan_pass": 3,
+        "group_id": "G3337",
+        "yolo_image_count": 4,
+        "yolo_infer_ms": 436,
+        "timestamp_start": "2026-06-14T02:46:14.354000+08:00",
+        "timestamp_end": "2026-06-14T02:46:14.790000+08:00"
+      }
+    },
+    "ng_caps": [
+      {
+        "group_id": "G3337",
+        "batch_id": "B3337",
+        "scan_id": "S3339",
+        "trigger_id": 3339,
+        "scan_pass": 3,
+        "row": 3,
+        "camera_uuid": "DA8352862",
+        "cap_index": 12,
+        "result": "NG",
+        "is_ok": false,
+        "defects": [
+          {
+            "type": "HD"
+          }
+        ],
+        "timestamp": "2026-06-14T02:46:14.805000+08:00",
+        "latency_trigger_to_receive_ms": 151,
+        "latency_receive_to_detect_ms": 3,
+        "latency_todetect_to_result_ms": 463
+      }
+    ],
+    "ok_caps_summary": {
+      "ok_count": 23,
+      "note": "OK 瓶盖明细已省略，见 by_group / by_camera 汇总。"
+    },
+    "caps_truncation_note": "共 24 条 cap；LLM 视图含 1 条 NG 全明细，OK 23 条已汇总。"
+  },
+  "metrics_summary": {
+    "ng_rate": 0.0417,
+    "ok_rate": 0.9583,
+    "defect_by_type": {
+      "HD": 1
+    },
+    "total_defect_events": 1,
+    "top_defect_type": "HD",
+    "top_defect_type_count": 1,
+    "top_defect_type_share": 1.0,
+    "defect_by_camera": {
+      "camera_DA8352862": 1
+    },
+    "worst_camera": "camera_DA8352862",
+    "worst_camera_ng_count": 1,
+    "avg_yolo_infer_ms": 517.0,
+    "scan_count": 6,
+    "group_count": 2,
+    "group_stats_count": 2,
+    "camera_stats_count": 4,
+    "cap_record_count": 24
+  }
+}

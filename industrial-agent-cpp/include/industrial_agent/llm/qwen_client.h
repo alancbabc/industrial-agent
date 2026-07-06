@@ -19,6 +19,7 @@ public:
     ChatResponse chat(const String& user_message, const List<Message>& history, Double temperature) const;
     PlannerDecision plan(const String& user_message, const SessionContext& ctx) const;
     ChatResponse answer(const String& question, const json& context, const SessionContext& ctx) const;
+    String answer_defect(const String& system_prompt, const String& human_prompt) const;
 
 private:
     String api_key_;

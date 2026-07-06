@@ -23,13 +23,13 @@ ResultData ResultData::from_json(const json& j) {
     ResultData data;
     if (j.contains("timestamp") && !j["timestamp"].is_null()) {
         std::tm tm = {};
-        std::stringstream ss(j["timestamp"].get<String>());
+        std::stringstream ss(j["timestamp"].get<std::string>());
         ss >> std::get_time(&tm, "%Y-%m-%dT%H:%M:%S");
         data.timestamp = std::chrono::system_clock::from_time_t(std::mktime(&tm));
     }
-    for (const auto& pair : j) {
-        const std::string& key = pair.first;
-        const json& value = pair.second;
+    for (const auto& item : j.items()) {
+        const std::string& key = item.key();
+        const json& value = item.value();
         if (key != "timestamp") {
             data.extra[key] = value;
         }
@@ -47,7 +47,7 @@ json Result::to_json() const {
 
 Result Result::from_json(const json& j) {
     Result r;
-    r.type = j.contains("type") && !j["type"].is_null() ? j["type"].get<String>() : TYPE;
+    r.type = j.contains("type") && !j["type"].is_null() ? j["type"].get<std::string>() : TYPE;
     if (j.contains("data") && !j["data"].is_null()) {
         r.data = ResultData::from_json(j["data"]);
     }

@@ -50,12 +50,12 @@ json PlannerDecision::to_json() const {
 
 PlannerDecision PlannerDecision::from_json(const json& j) {
     PlannerDecision dec;
-    dec.intent = j.at("intent").get<String>();
+    dec.intent = j.at("intent").get<std::string>();
     if (j.contains("expression") && !j["expression"].is_null()) {
-        dec.expression = j["expression"].get<String>();
+        dec.expression = j["expression"].get<std::string>();
     }
     if (j.contains("analysis_goal") && !j["analysis_goal"].is_null()) {
-        dec.analysis_goal = j["analysis_goal"].get<String>();
+        dec.analysis_goal = j["analysis_goal"].get<std::string>();
     }
     if (j.contains("steps") && j["steps"].is_array()) {
         dec.steps = List<PlanStep>();
@@ -68,11 +68,11 @@ PlannerDecision PlannerDecision::from_json(const json& j) {
         dec.required_fields = List<String>();
         const json& fields_array = j["required_fields"];
         for (size_t i = 0; i < fields_array.size(); ++i) {
-            dec.required_fields->push_back(fields_array[i].get<String>());
+            dec.required_fields->push_back(fields_array[i].get<std::string>());
         }
     }
     if (j.contains("message") && !j["message"].is_null()) {
-        dec.message = j["message"].get<String>();
+        dec.message = j["message"].get<std::string>();
     }
     return dec;
 }

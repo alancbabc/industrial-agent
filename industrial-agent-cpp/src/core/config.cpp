@@ -29,6 +29,8 @@ AppSettings::AppSettings() {
     backend_fetch_path = "/api/v1/production/batch-data";
     backend_timeout_seconds = 10.0;
     backend_max_retries = 2;
+    db_dsn = "sqlite:///data/detection.db";
+    db_log_source_file = "log_snippet.txt";
     skills_registry_path = "";
 }
 
@@ -69,6 +71,8 @@ void AppSettings::load_from_env() {
     }
 
     skills_registry_path = get_env("SKILLS_REGISTRY_PATH", skills_registry_path);
+    db_dsn = get_env("DB_DSN", db_dsn);
+    db_log_source_file = get_env("DB_LOG_SOURCE_FILE", db_log_source_file);
 }
 
 void AppSettings::load_from_file(const String& path) {
@@ -108,6 +112,8 @@ void AppSettings::load_from_file(const String& path) {
             try { backend_max_retries = std::stoi(value); } catch (...) {}
         }
         else if (key == "SKILLS_REGISTRY_PATH") skills_registry_path = value;
+        else if (key == "DB_DSN") db_dsn = value;
+        else if (key == "DB_LOG_SOURCE_FILE") db_log_source_file = value;
     }
 }
 

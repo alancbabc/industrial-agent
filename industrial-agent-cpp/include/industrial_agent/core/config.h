@@ -21,6 +21,9 @@ public:
     Double backend_timeout_seconds;
     Int backend_max_retries;
 
+    String db_dsn;
+    String db_log_source_file;
+
     String skills_registry_path;
 
     void load_from_env();

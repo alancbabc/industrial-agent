@@ -1,0 +1,18 @@
+{
+  "overall": {
+    "total_caps": 24,
+    "ok_count": 23,
+    "ng_count": 1,
+    "ng_rate": 0.0417
+  },
+  "observations": [
+    "共检测 24 个瓶盖，NG 1 个，不良率 4.17%。",
+    "主要缺陷类型为 HD，占缺陷事件 100.0%。",
+    "NG 最多的相机为 camera_DA8352862，共 1 个 NG。",
+    "平均 YOLO 推理耗时 517 ms。",
+    "NG 率最高的分析组为 G3337，NG 1/12 （8.33%）。",
+    "NG 率最高的相机为 DA8352862，NG 1/6 （16.67%）。",
+    "YOLO 推理偏慢的扫描 S3334，耗时 741 ms。",
+    "2 个分析组未检测到 PLC 批次回写完成信号（plc_group_complete=false）。"
+  ]
+}

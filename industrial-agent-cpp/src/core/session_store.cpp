@@ -34,7 +34,7 @@ Map<String, String> extract_updates_from_final_state(const nlohmann::json& final
     if (final_state.contains("backend_data") && !final_state["backend_data"].is_null()) {
         const auto& bd = final_state["backend_data"];
         if (bd.contains("machine_id") && !bd["machine_id"].is_null()) {
-            updates["machine_id"] = bd["machine_id"].get<String>();
+            updates["machine_id"] = bd["machine_id"].get<std::string>();
         }
     }
     return updates;

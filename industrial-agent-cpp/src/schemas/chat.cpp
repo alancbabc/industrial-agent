@@ -13,8 +13,8 @@ json ExecutionStep::to_json() const {
 ExecutionStep ExecutionStep::from_json(const json& j) {
     ExecutionStep s;
     s.step = j.at("step").get<Int>();
-    s.phase = j.at("phase").get<String>();
-    s.description = j.at("description").get<String>();
+    s.phase = j.at("phase").get<std::string>();
+    s.description = j.at("description").get<std::string>();
     return s;
 }
 
@@ -35,11 +35,11 @@ json ToolTraceEntry::to_json() const {
 
 ToolTraceEntry ToolTraceEntry::from_json(const json& j) {
     ToolTraceEntry e;
-    e.name = j.at("name").get<String>();
+    e.name = j.at("name").get<std::string>();
     if (j.contains("arguments") && !j["arguments"].is_null()) {
         e.arguments = Map<String, json>();
-        for (const auto& pair : j["arguments"]) {
-            (*e.arguments)[pair.first] = pair.second;
+        for (const auto& item : j["arguments"].items()) {
+            (*e.arguments)[item.key()] = item.value();
         }
     }
     e.ok = j.contains("ok") ? j["ok"].get<bool>() : true;
@@ -47,7 +47,7 @@ ToolTraceEntry ToolTraceEntry::from_json(const json& j) {
         e.output = j["output"];
     }
     if (j.contains("error") && !j["error"].is_null()) {
-        e.error = j["error"].get<String>();
+        e.error = j["error"].get<std::string>();
     }
     return e;
 }
@@ -62,10 +62,10 @@ json Message::to_json() const {
 
 Message Message::from_json(const json& j) {
     Message m;
-    m.role = j.at("role").get<String>();
-    m.content = j.at("content").get<String>();
+    m.role = j.at("role").get<std::string>();
+    m.content = j.at("content").get<std::string>();
     if (j.contains("name") && !j["name"].is_null()) {
-        m.name = j["name"].get<String>();
+        m.name = j["name"].get<std::string>();
     }
     return m;
 }
@@ -94,8 +94,8 @@ json ChatResponse::to_json() const {
 
 ChatResponse ChatResponse::from_json(const json& j) {
     ChatResponse resp;
-    resp.request_id = j.at("request_id").get<String>();
-    resp.session_id = j.contains("session_id") ? j["session_id"].get<String>() : "default";
+    resp.request_id = j.at("request_id").get<std::string>();
+    resp.session_id = j.contains("session_id") ? j["session_id"].get<std::string>() : "default";
     if (j.contains("resolved_session") && !j["resolved_session"].is_null()) {
         resp.resolved_session = j["resolved_session"];
     }
@@ -111,7 +111,7 @@ ChatResponse ChatResponse::from_json(const json& j) {
             resp.tool_trace.push_back(ToolTraceEntry::from_json(trace_array[i]));
         }
     }
-    resp.answer = j.contains("answer") ? j["answer"].get<String>() : "";
+    resp.answer = j.contains("answer") ? j["answer"].get<std::string>() : "";
     if (j.contains("task_plan") && !j["task_plan"].is_null()) {
         resp.task_plan = j["task_plan"];
     }
@@ -125,7 +125,7 @@ ChatResponse ChatResponse::from_json(const json& j) {
         resp.result = j["result"];
     }
     if (j.contains("error") && !j["error"].is_null()) {
-        resp.error = j["error"].get<String>();
+        resp.error = j["error"].get<std::string>();
     }
     return resp;
 }

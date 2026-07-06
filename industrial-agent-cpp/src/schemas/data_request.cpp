@@ -15,12 +15,12 @@ json DataRequest::to_json() const {
 
 DataRequest DataRequest::from_json(const json& j) {
     DataRequest req;
-    req.request_id = j.at("request_id").get<String>();
-    req.intent = j.contains("intent") && !j["intent"].is_null() ? j["intent"].get<String>() : "production_analysis";
+    req.request_id = j.at("request_id").get<std::string>();
+    req.intent = j.contains("intent") && !j["intent"].is_null() ? j["intent"].get<std::string>() : "production_analysis";
     if (j.contains("required_fields") && j["required_fields"].is_array()) {
         const json& fields_array = j["required_fields"];
         for (size_t i = 0; i < fields_array.size(); ++i) {
-            req.required_fields.push_back(fields_array[i].get<String>());
+            req.required_fields.push_back(fields_array[i].get<std::string>());
         }
     }
     return req;

@@ -20,6 +20,7 @@ enum class NodeName {
     DATA_FETCH,
     COMPUTE_PRODUCTION,
     ANSWER_PRODUCTION,
+    DEFECT_PIPELINE,
     GENERAL_CHAT,
     ROUTER,
     END
@@ -47,6 +48,7 @@ struct AgentState {
     Optional<DataRequest> data_request;
     Optional<BackendData> backend_data_obj;
     Optional<ProductionPayload> production_payload;
+    Optional<json> defect_detection_payload;
     Optional<Result> result;
     List<ToolTraceEntry> tool_trace;
     

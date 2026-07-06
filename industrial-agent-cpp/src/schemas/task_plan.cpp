@@ -13,8 +13,8 @@ json ExecutionPlanStep::to_json() const {
 ExecutionPlanStep ExecutionPlanStep::from_json(const json& j) {
     ExecutionPlanStep s;
     s.step = j.at("step").get<Int>();
-    s.action = j.at("action").get<String>();
-    s.description = j.at("description").get<String>();
+    s.action = j.at("action").get<std::string>();
+    s.description = j.at("description").get<std::string>();
     return s;
 }
 
@@ -27,8 +27,8 @@ json MathTaskPlan::to_json() const {
 
 MathTaskPlan MathTaskPlan::from_json(const json& j) {
     MathTaskPlan p;
-    p.intent = j.at("intent").get<String>();
-    p.expression = j.at("expression").get<String>();
+    p.intent = j.at("intent").get<std::string>();
+    p.expression = j.at("expression").get<std::string>();
     return p;
 }
 
@@ -45,8 +45,8 @@ json ProductionTaskPlan::to_json() const {
 
 ProductionTaskPlan ProductionTaskPlan::from_json(const json& j) {
     ProductionTaskPlan p;
-    p.intent = j.at("intent").get<String>();
-    p.analysis_goal = j.at("analysis_goal").get<String>();
+    p.intent = j.at("intent").get<std::string>();
+    p.analysis_goal = j.at("analysis_goal").get<std::string>();
     if (j.contains("steps") && j["steps"].is_array()) {
         const json& steps_array = j["steps"];
         for (size_t i = 0; i < steps_array.size(); ++i) {
@@ -65,14 +65,14 @@ json GeneralChatPlan::to_json() const {
 
 GeneralChatPlan GeneralChatPlan::from_json(const json& j) {
     GeneralChatPlan p;
-    p.intent = j.at("intent").get<String>();
-    p.message = j.at("message").get<String>();
+    p.intent = j.at("intent").get<std::string>();
+    p.message = j.at("message").get<std::string>();
     return p;
 }
 
 String TaskPlanHelper::get_intent(const json& j) {
     if (j.contains("intent") && !j["intent"].is_null()) {
-        return j["intent"].get<String>();
+        return j["intent"].get<std::string>();
     }
     throw std::runtime_error("intent field is required");
 }
