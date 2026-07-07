@@ -5,7 +5,7 @@
  *   third_party_simulator --case t1 [--invoke-llm 0|1]
  *   third_party_simulator --case t2 [--invoke-llm 0|1]
  */
-#include "c_api/defect_analysis.h"
+#include "industrial_agent/c_api/defect_analysis.h"
 
 #include <chrono>
 #include <cstdlib>

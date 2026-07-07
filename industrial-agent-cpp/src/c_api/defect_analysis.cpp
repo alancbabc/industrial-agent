@@ -27,7 +27,8 @@ char* error_json(const char* code, const char* message) {
 
 }  // namespace
 
-extern "C" const char* industrial_agent_analyze_defect(const IndustrialAgentDefectRequest* req) {
+extern "C" INDUSTRIAL_AGENT_API const char* INDUSTRIAL_AGENT_CALL industrial_agent_analyze_defect(
+    const IndustrialAgentDefectRequest* req) {
     if (!req || !req->time_start_iso || !req->time_end_iso || !req->db_dsn || !req->log_source_file) {
         return error_json("invalid_argument", "missing required fields");
     }
@@ -46,6 +47,15 @@ extern "C" const char* industrial_agent_analyze_defect(const IndustrialAgentDefe
         if (req->device_id && req->device_id[0]) {
             run_req.device_id = req->device_id;
         }
+        if (req->batch_id && req->batch_id[0]) {
+            run_req.batch_id = req->batch_id;
+        }
+        if (req->group_id && req->group_id[0]) {
+            run_req.group_id = req->group_id;
+        }
+        if (req->camera_uuid && req->camera_uuid[0]) {
+            run_req.camera_uuid = req->camera_uuid;
+        }
 
         const nlohmann::json result = industrial_agent::run_defect_analysis(run_req);
         return copy_string(result.dump());
@@ -63,7 +73,8 @@ extern "C" const char* industrial_agent_analyze_defect(const IndustrialAgentDefe
     }
 }
 
-extern "C" const char* industrial_agent_chat(const char* request_json) {
+extern "C" INDUSTRIAL_AGENT_API const char* INDUSTRIAL_AGENT_CALL industrial_agent_chat(
+    const char* request_json) {
     if (!request_json) {
         return error_json("invalid_argument", "request_json is null");
     }
@@ -89,6 +100,6 @@ extern "C" const char* industrial_agent_chat(const char* request_json) {
     }
 }
 
-extern "C" void industrial_agent_free_string(const char* s) {
+extern "C" INDUSTRIAL_AGENT_API void INDUSTRIAL_AGENT_CALL industrial_agent_free_string(const char* s) {
     delete[] s;
 }

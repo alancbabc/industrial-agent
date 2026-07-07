@@ -6,7 +6,7 @@
 
 | 项 | 默认假设 |
 |----|----------|
-| 部署 OS | Linux x86_64（gcc/clang）；Windows 可选（MSVC + WinHTTP） |
+| 部署 OS | Linux x86_64 已验证；Windows x64/MSVC SDK 为当前切换目标 |
 | 数据 | 第三方仅写入 **raw log** 到 SQLite `detection_log` 表 |
 | DB 访问 | 约定共享 SQLite 文件路径；本库 **只读** |
 | 时区 | log 行首时间戳为 **UTC+8** |
@@ -48,6 +48,9 @@ typedef struct {
     const char* log_source_file;
     const char* line_id;          /* 可选，默认 CAP-LINE-01 */
     const char* device_id;        /* 可选，默认 DETECTOR-01 */
+    const char* batch_id;         /* 可选，批次过滤 */
+    const char* group_id;         /* 可选，分析组过滤 */
+    const char* camera_uuid;      /* 可选，相机过滤 */
 } IndustrialAgentDefectRequest;
 
 /* 成功：JSON 字符串；失败：{"error":"...", "message":"..."} */
@@ -124,7 +127,9 @@ cmake --build .
 ./bin/client_test_defect --fixture ../../tests/fixtures/defect_golden/t1_snippet_slim.json
 ```
 
-依赖：C++20、SQLite3、libcurl（Linux）、Threads。
+依赖：C++20、SQLite3、libcurl、Threads。
+
+Windows SDK 构建建议见 [`THIRD_PARTY_CPP_WINDOWS_SDK.md`](THIRD_PARTY_CPP_WINDOWS_SDK.md)。首版 Windows 验证建议先使用 `invoke_llm=0` 跑通确定性统计链路，再处理 libcurl/LLM 运行时依赖。
 
 ## 9. 第三方调用示例
 
